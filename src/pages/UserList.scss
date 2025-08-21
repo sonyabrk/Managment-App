@@ -45,6 +45,7 @@
         cursor: pointer;
         transition: all 0.3s ease;
         color: black;
+        font-family: 'Jaro', sans-serif;
         
         &:hover {
             transform: translateY(-2px);
@@ -101,6 +102,7 @@
             cursor: pointer;
             transition: all 0.3s ease;
             font-size: 0.9rem;
+            font-family: 'Jaro', sans-serif;
 
             &:hover:not(:disabled) {
                 background: #9b5b92;

@@ -62,6 +62,7 @@
             width: auto; 
             min-width: 90px;
             transition: all 0.2s ease;
+            font-family: 'Jaro', sans-serif;
             
             &[type="submit"] {
                 background-color: rgba(34, 49, 22, 0.5);
@@ -104,7 +105,6 @@
   }
 }
 
-// Адаптивность для планшетов
 @media (max-width: 768px) {
   .editModalOverlay {
     padding: 0.5rem;
@@ -132,7 +132,6 @@
   }
 }
 
-// Адаптивность для мобильных устройств
 @media (max-width: 480px) {
   .editModalOverlay {
     .editModalContent {
@@ -168,7 +167,6 @@
   }
 }
 
-// Для очень маленьких экранов
 @media (max-width: 320px) {
   .editModalOverlay {
     .editModalContent {
