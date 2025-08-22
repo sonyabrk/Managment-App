@@ -1,0 +1,190 @@
+.editModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.5s ease-out;
+  padding: 1rem;
+  
+  .editModalContent {
+    background-color: rgba(163, 121, 140, 0.8);
+    padding: 2.5rem;
+    border-radius: 25px;
+    max-width: 90%;
+    width: 100%;
+    max-width: 500px;
+    animation: slideIn 0.5s ease-out;
+    
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      
+      .editGroup {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        
+        label {
+          font-size: 1.5rem;
+          color: black;
+        }
+        
+        input {
+          padding: 0.875rem 1rem;
+          border-radius: 10px;
+          font-size: 1rem;
+          color:black;
+          transition: all 0.2s ease;
+          background-color: rgba(53, 67, 0, 0.3);
+        }
+      }
+
+      .editActions {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+
+        button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.75rem;
+            width: auto; 
+            min-width: 90px;
+            transition: all 0.2s ease;
+            
+            &[type="submit"] {
+                background-color: rgba(34, 49, 22, 0.5);
+                color: black;
+                    &:hover {
+                        transform: translateY(-4px);
+                    }
+            }
+            
+            &[type="button"] {
+                background-color: rgba(110, 27, 27, 0.5);
+                color: black;
+                    &:hover {
+                        transform: translateY(-4px);
+                    }
+            }
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Адаптивность для планшетов
+@media (max-width: 768px) {
+  .editModalOverlay {
+    padding: 0.5rem;
+    
+    .editModalContent {
+      padding: 2rem;
+      
+      form {
+        gap: 1.25rem;
+        
+        .editGroup {
+          gap: 0.4rem;
+          
+          input {
+            padding: 0.75rem;
+          }
+        }
+        
+        button {
+          padding: 0.875rem 1.5rem;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+// Адаптивность для мобильных устройств
+@media (max-width: 480px) {
+  .editModalOverlay {
+    .editModalContent {
+      padding: 1.5rem;
+      
+      form {
+        gap: 1rem;
+        
+        .editGroup {
+          label {
+            font-size: 0.9rem;
+          }
+          
+          input {
+            padding: 0.625rem;
+            font-size: 0.95rem;
+          }
+        }
+        
+        button {
+          padding: 0.75rem 1.25rem;
+          font-size: 0.85rem;
+          margin-top: 0.5rem;
+          width: 100%;
+          margin-left: 0;
+          
+          &[type="button"] {
+            margin-top: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Для очень маленьких экранов
+@media (max-width: 320px) {
+  .editModalOverlay {
+    .editModalContent {
+      padding: 1rem;
+      
+      form {
+        .editGroup {
+          input {
+            padding: 0.5rem;
+          }
+        }
+        
+        button {
+          padding: 0.625rem 1rem;
+        }
+      }
+    }
+  }
+}

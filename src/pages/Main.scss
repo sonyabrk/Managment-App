@@ -1,0 +1,74 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.mainCont {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  text-align: center;
+  font-family: 'Jaro', sans-serif;
+  color: black;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  .mainTitle {
+    font-size: 4rem;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+    max-width: 90%;
+  }
+
+  .mainText {
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    line-height: 1.4;
+    max-width: 90%;
+  }
+
+  .mainButton {
+    font-size: 2rem;
+    padding: 1.5rem 4rem;
+    background-color: rgba(53, 67, 0, 0.5);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    color: black;
+    
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .mainCont {
+    .mainTitle { font-size: 4.5rem; }
+    .mainText { font-size: 2.7rem; }
+    .mainButton { font-size: 2.7rem; padding: 1.3rem 3.5rem; }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .mainCont {
+    .mainTitle { font-size: 3.2rem; margin-bottom: 1.5rem; }
+    .mainText { font-size: 2rem; margin-bottom: 2rem; }
+    .mainButton { font-size: 2rem; padding: 1rem 2.5rem; }
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .mainCont {
+    .mainTitle { font-size: 2rem;  }
+    .mainText { font-size: 1.4rem; }
+    .mainButton { font-size: 1.4rem; padding: 0.7rem 1.8rem; }
+  }
+}

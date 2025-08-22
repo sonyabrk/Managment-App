@@ -1,0 +1,291 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.userListLoading{
+    font-size: 5rem;
+    text-align: center;
+    font-family: 'Jaro', sans-serif;
+    color:#000000;
+    margin-top: 18rem;
+}
+
+.userListError{
+    font-size: 4rem;
+    text-align: center;
+    font-family: 'Jaro', sans-serif;
+    color:#000000;
+}
+
+.mainUserList {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    transform-origin: top left;
+    overflow: hidden;
+    font-family: 'Jaro', sans-serif;
+    color: black;
+
+    .titleUserList {
+        font-size: 4rem;
+        max-width: 90%;
+        text-align: left;
+        margin-top: -1.75rem;
+    }
+    .userListAddButton {
+        font-size: 1.75rem;      
+        padding: 0.8rem 2rem;  
+        margin-bottom: 3rem; 
+        margin-top: -40rem; 
+        background-color: rgba(53, 67, 0, 0.5);
+        border: none;
+        border-radius: 30px;    
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: black;
+        
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    }
+
+    .userListTable {
+        width: 100%;
+        margin-top: -1.25rem;
+        border: 4px solid black;
+        border-radius: 70px; 
+        background-color: rgba(53, 67, 0, 0.3);
+        thead {
+            th {
+                color: black;
+                font-weight: 600;
+                font-size: 1.75rem;
+            }
+        }
+        tbody {
+            td {
+                font-size: 1.15rem;
+            }
+        }
+    }
+
+    .viewUserList {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 1.5rem;
+        color: rgba(101, 44, 85, 0.8);
+        
+        &:hover {
+            transform: translateY(-4px);
+        }
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+
+        button {
+            padding: 0.6rem 1rem;
+            border: 2px solid #000000;
+            background: rgba(53, 67, 0, 0.5);
+            color: black;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+
+            &:hover:not(:disabled) {
+                background: #9b5b92;
+                color: black;
+            }
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+            &.active {
+                background: rgb(173, 182, 140);
+                color: black;
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .userListLoading { font-size: 4rem; margin-top: 15rem; }
+    .userListError { font-size: 3.2rem; }
+    .mainUserList {
+        .titleUserList {
+            font-size: 3.2rem;
+            margin-top: -1.5rem;
+        }
+        .userListAddButton {
+            font-size: 1.5rem;
+            padding: 0.7rem 1.8rem;
+            margin-top: -35rem;
+        }
+        .userListTable {
+            border-radius: 50px;
+            border-width: 3px;
+            
+            thead th {
+                font-size: 1.5rem;
+            }
+            
+            tbody td {
+                font-size: 1.05rem;
+            }
+        }
+        .viewUserList {
+            font-size: 1.3rem;
+            padding: 0.4rem 0.9rem;
+        }
+        .pagination {
+            gap: 1rem;
+            
+            button {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.85rem;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .userListLoading { font-size: 3rem; margin-top: 12rem; }
+    .userListError { font-size: 2.5rem; }
+    .mainUserList {
+        padding: 0 1rem;
+        .titleUserList {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-top: -1rem;
+            max-width: 100%;
+        }
+        .userListAddButton {
+            font-size: 1.3rem;
+            padding: 0.6rem 1.5rem;
+            margin: 2rem auto;
+            display: block;
+            width: 80%;
+            margin-top: 0;
+        }
+        .userListTable {
+            border-radius: 30px;
+            border-width: 2px;
+            padding-top: 0.5rem;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            background-color: rgba(53, 67, 0, 0.2);
+            thead {
+                display: none; 
+            }
+            tbody {
+                tr {
+                    display: block;
+                    border: 2px solid black;
+                    border-radius: 10px;
+                }
+                
+                td {
+                    display: block;
+                    text-align: center;
+                    font-size: 1rem;
+                    
+                    &:last-child {
+                        border-bottom: none;
+                        text-align: center;
+                    }
+                    
+                    &::before {
+                        position: absolute;
+                        left: 1rem;
+                        font-weight: 600;
+                        color: #000;
+                        text-align: left;
+                    }
+                }
+            }
+        }
+        .viewUserList {
+            font-size: 1.1rem;
+            padding: 0.4rem 0.8rem;
+            
+            &:hover {
+                transform: translateY(-2px);
+            }
+        }
+        .pagination {
+            gap: 0.7rem;
+            margin-top: 2rem;
+            
+            button {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+                min-width: 40px;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .userListLoading { font-size: 2.2rem; margin-top: 10rem; }
+    .userListError { font-size: 2rem; }
+    .mainUserList {
+        padding-top: 0.5rem;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        .titleUserList {
+            font-size: 2rem;
+            margin-top: -0.5rem;
+        }
+        .userListAddButton {
+            font-size: 1.1rem;
+            padding: 0.5rem 1.2rem;
+            width: 90%;
+            margin: 1.5rem auto;
+        }
+        .userListTable {
+            border-radius: 20px;
+
+            tbody {
+                tr {
+                    padding: 0.8rem;
+                    margin-bottom: 1rem;
+                    border-radius: 15px;
+                }
+                td {
+                    padding: 0.6rem;
+                    font-size: 0.9rem;
+                    
+                    &::before {
+                        left: 0.6rem;
+                        font-size: 0.9rem;
+                    }
+                }
+            }
+        }
+        .viewUserList {
+            font-size: 1rem;
+            padding: 0.3rem 0.7rem;
+        }
+        .pagination {
+            gap: 0.5rem;
+            
+            button {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.75rem;
+                min-width: 35px;
+                border-width: 1px;
+            }
+        }
+    }
+}
